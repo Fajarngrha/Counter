@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IoT Production Counter Dashboard
 
-## Getting Started
+Dashboard pemantauan produksi real-time per shift kerja, sesuai PRD IoT Production Counter.
 
-First, run the development server:
+## Fitur
+
+- Counter real-time per shift (Shift 1: 07–16, Shift 2: 16–23, Shift 3: 23–07 WIB)
+- Auto-save & reset otomatis saat pergantian shift
+- Recovery setelah mati listrik (counter tersimpan di database)
+- Indikator koneksi IoT (Online/Offline)
+- Target produksi, proyeksi, dan alert keterlambatan
+- Halaman riwayat dengan filter & export CSV
+- Login untuk keamanan dashboard
+- Endpoint IoT untuk sensor counter
+
+## Menjalankan
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Login default:** `admin` / `admin123`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Endpoint IoT
 
-## Learn More
+```bash
+POST /api/iot/pulse
+Content-Type: application/json
 
-To learn more about Next.js, take a look at the following resources:
+{ "count": 1 }
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Opsional: set header `X-IoT-Token` jika `IOT_API_TOKEN` dikonfigurasi di `.env`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Konfigurasi
 
-## Deploy on Vercel
+Salin `.env.example` ke `.env` dan sesuaikan:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `ADMIN_USERNAME` / `ADMIN_PASSWORD` — kredensial login
+- `JWT_SECRET` — secret token sesi
+- `IOT_API_TOKEN` — token opsional untuk endpoint sensor
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Teknologi
+
+- Next.js 16 (App Router)
+- SQLite (better-sqlite3)
+- Tailwind CSS
+- JWT authentication
